@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klussen - De Digitale Klus- en Verbouwingsplanner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; min-height: 100vh; background-color: #f8fafc; background-image: radial-gradient(circle at 1px 1px, rgba(13,148,136,.12) 1px, transparent 0), linear-gradient(135deg, rgba(204,251,241,.6), rgba(255,255,255,.4) 50%, rgba(254,243,199,.5)); background-size: 24px 24px, 100% 100%; color: #1e293b; }
+  header { background: linear-gradient(90deg, #0284c7, #059669); color: #fff; padding: 20px 16px; box-shadow: 0 4px 12px rgba(2,132,199,.25); }
+  .head-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .logo { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  h1 { font-size: 20px; }
+  .sub { font-size: 13px; color: #bae6fd; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  nav { display: flex; gap: 6px; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 20px; }
+  nav a { flex: 1; text-align: center; padding: 10px 8px; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 600; color: #475569; }
+  nav a.active { background: linear-gradient(90deg, #0284c7, #059669); color: #fff; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 16px; }
+  .card h2 { font-size: 17px; margin-bottom: 6px; }
+  .hint { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid #fcd34d; background: #fffbeb; color: #78350f; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s; }
+  .chip:hover { border-color: #f59e0b; }
+  .chip.on { background: #10b981; border-color: #10b981; color: #fff; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  input[type=text] { flex: 1; min-width: 180px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; font-size: 14px; outline: none; }
+  input[type=text]:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px #e0f2fe; }
+  button.primary { background: #0284c7; color: #fff; border: none; border-radius: 8px; padding: 9px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  button.primary:hover { background: #0369a1; }
+  .task { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .task.active { border-color: #34d399; background: #f0fdf4; }
+  .task-row { display: flex; align-items: center; gap: 10px; }
+  .cb { width: 22px; height: 22px; border: 2px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: transparent; }
+  .cb.on { background: #10b981; border-color: #10b981; color: #fff; }
+  .tname { flex: 1; font-size: 14px; font-weight: 500; }
+  .tname.done { color: #94a3b8; text-decoration: line-through; }
+  .tbtn { border: none; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .tbtn.mat { background: #f1f5f9; color: #475569; }
+  .tbtn.mat.active { background: #d1fae5; color: #065f46; }
+  .tbtn.del { background: none; color: #94a3b8; font-size: 15px; padding: 4px 8px; }
+  .tbtn.del:hover { background: #fef2f2; color: #dc2626; }
+  .mats { margin-top: 10px; border-top: 1px solid #d1fae5; padding-top: 10px; }
+  .mats p.mh { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #047857; margin-bottom: 6px; }
+  .mat-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #334155; padding: 3px 0; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+  .mat-row .u { color: #94a3b8; font-size: 12px; }
+  .empty { color: #94a3b8; font-size: 14px; }
+  .banner { background: linear-gradient(90deg, #10b981, #14b8a6); color: #fff; border-radius: 16px; padding: 14px 20px; font-size: 14px; font-weight: 600; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(16,185,129,.3); }
+  .navbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .navbtns a { display: inline-flex; align-items: center; gap: 6px; background: #fff; border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .navbtns a.blue { color: #0369a1; } .navbtns a.green { color: #047857; }
+  .center { text-align: center; padding: 30px 16px; }
+  .center .icon { font-size: 40px; color: #cbd5e1; }
+  footer { text-align: center; font-size: 12px; color: #94a3b8; padding-bottom: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="logo">&#128736;</div>
+    <div>
+      <h1>De Digitale Klus- en Verbouwingsplanner</h1>
+      <div class="sub">Pagina 2 van 3 &middot; Klussen</div>
+    </div>
+  </div>
+</header>
+<main>
+  <nav>
+    <a href="start.html" title="Startpagina">&#8962;</a>
+    <a href="ruimtes.html">Ruimtes</a>
+    <a class="active" href="klussen.html">Klussen</a>
+    <a href="materialen.html">Materialen &amp; Berekening</a>
+  </nav>
+
+  <div class="navbtns">
+    <a class="blue" href="ruimtes.html">&#8592; Ruimte toevoegen of kiezen</a>
+    <a class="green" id="toMat" href="materialen.html" style="display:none">Naar materialen &#8594;</a>
+  </div>
+
+  <div id="noRoom" class="card center" style="display:none">
+    <div class="icon">&#8962;</div>
+    <p class="empty">Kies eerst een ruimte op het tabblad Ruimtes.</p>
+  </div>
+
+  <div id="content">
+    <div class="banner" id="banner"></div>
+
+    <div class="card">
+      <h2>Welke klussen ga je uitvoeren?</h2>
+      <p class="hint">Vink aan of voeg hieronder je eigen klus toe.</p>
+      <div class="chips" id="suggestions"></div>
+      <form id="addForm">
+        <input type="text" id="taskName" placeholder="Eigen klus toevoegen...">
+        <button class="primary" type="submit">Toevoegen</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Jouw klussen <span id="counter" style="font-size:12px;font-weight:500;color:#94a3b8"></span></h2>
+      <div id="taskList"></div>
+      <p class="empty" id="noTasks" style="display:none">Vink hierboven klussen aan of voeg ze toe.</p>
+    </div>
+  </div>
+</main>
+<footer>Alle gegevens worden lokaal op je apparaat opgeslagen.</footer>
+
+<script>
+const TEMPLATES = [
+  ['Muur schilderen',[['Muurverf','liters',0.14,1],['Grondverf','liters',0.12,1],['Afplaktape','rollen',null,1],['Verfroller + bak','stuks',null,1],['Kwasten','stuks',null,1]]],
+  ['Plafond verven',[['Plafondverf','liters',0.14,0],['Verfroller (plafond)','stuks',null,1],['Afplaktape','rollen',null,1]]],
+  ['Behangen',[['Behang','rollen',0.28,1],['Behanglijm','kg',0.08,1],['Behangspatel','stuks',null,1]]],
+  ['Laminaat leggen',[['Laminaat','m\u00b2',1.08,0],['Ondervloer','m\u00b2',1,0],['Plinten','m',0.35,0],['Laminaatonderheid stelblokken','stellen',null,1]]],
+  ['Vloer tegelen',[['Tegels','m\u00b2',1.1,0],['Tegellijm (flexibel)','kg',4,0],['Voegmortel','kg',0.5,0],['Tegelkruisjes','stuks',null,1]]],
+  ['Muur tegelen',[['Tegels','m\u00b2',1.1,1],['Tegellijm (flexibel)','kg',4.5,1],['Voegmortel','kg',0.6,1],['Tegelkruisjes','stuks',null,1]]],
+  ['Gipsplaten plaatsen',[['Gipsplaten','m\u00b2',1.1,1],['Metal-stud profiel','m',0.8,1],['Gipsplaatschroeven','stuks',10,1],['Afwerkplamuur','kg',0.4,1]]],
+  ['Muur of plafond isoleren',[['Isolatiemateriaal','m\u00b2',1.05,1],['Dampremmende folie','m\u00b2',1,1],['Isolatietape','rollen',null,1]]],
+  ['Vloerbedekking leggen',[['Vloerbedekking','m\u00b2',1.1,0],['Dubbelzijdig plakband','rollen',null,1]]],
+  ['Elektra uitbreiden',[['Elektrakabel (2,5 mm\u00b2)','m',null,1],['Stopcontacten','stuks',null,1],['Schakelaars','stuks',null,1],['Inbouwdozen','stuks',null,1]]],
+  ['Deur plaatsen',[['Binnendeur','stuks',null,1],['Deurframe','stuks',null,1],['Hang- en sluitwerk','stellen',null,1],['Montageschuim','kits',null,1]]],
+  ['Radiator plaatsen',[['Radiator','stuks',null,1],['Bevestigingsset','stellen',null,1],['Koppelingen en buizen','m',null,1]]],
+  ['Schutting plaatsen',[['Schuttingplanken','m\u00b2',1.05,1],['Palen','stuks',null,1],['Schroeven (roestvrij)','stuks',null,1],['Snelbeton','kg',null,1]]],
+  ['Schutting of gevel verven',[['Beits / gevelverf','liters',0.2,1],['Grondverf (hout)','liters',0.12,1],['Verfkwasten','stuks',null,1]]],
+  ['Terras tegelen',[['Buitentegels','m\u00b2',1.1,0],['Tegeldragers / zandbed','kg',null,1],['Voegmortel (buiten)','kg',0.6,0]]],
+  ['Gevel reinigen',[['Gevelreiniger','liters',0.3,1],['Borstel + telescoopsteel','stuks',null,1],['Slangaansluiting / hogedrukker huren','stuks',null,1]]],
+  ['Dakgoot vervangen',[['Dakgoot','m',null,1],['Gootenhaken','stuks',null,1],['Zinkkit','kits',null,1]]]
+];
+// format: [naam, eenheid, perM2|null, useWall] ; vaste hoeveelheden staan in FIXED hieronder
+const FIXED = {
+  'Afplaktape': 2, 'Verfroller + bak': 1, 'Kwasten': 2, 'Verfroller (plafond)': 1, 'Behangspatel': 1,
+  'Laminaatonderheid stelblokken': 1, 'Tegelkruisjes': 100, 'Isolatietape': 1, 'Dubbelzijdig plakband': 2,
+  'Elektrakabel (2,5 mm\u00b2)': 15, 'Stopcontacten': 2, 'Schakelaars': 1, 'Inbouwdozen': 3,
+  'Binnendeur': 1, 'Deurframe': 1, 'Hang- en sluitwerk': 1, 'Montageschuim': 1,
+  'Radiator': 1, 'Bevestigingsset': 1, 'Koppelingen en buizen': 3,
+  'Palen': 4, 'Schroeven (roestvrij)': 60, 'Snelbeton': 80, 'Verfkwasten': 2,
+  'Tegeldragers / zandbed': 50, 'Borstel + telescoopsteel': 1, 'Slangaansluiting / hogedrukker huren': 1,
+  'Dakgoot': 10, 'Gootenhaken': 8, 'Zinkkit': 2
+};
+const WHOLE = ['stuks','rollen','emmers','kits','stellen'];
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9));
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let rooms = load('klusplanner-ruimtes', []);
+let selectedId = load('klusplanner-geselecteerd', null);
+let tasks = load('klusplanner-klussen', []);
+let activeTaskId = load('klusplanner-actieve-klus', null);
+
+const selectedRoom = () => rooms.find(r => r.id === selectedId) || null;
+const roomTasks = () => tasks.filter(t => t.roomId === selectedId);
+
+function findTemplate(name) {
+  return TEMPLATES.find(t => t[0].toLowerCase() === name.toLowerCase());
+}
+
+function materialsFor(name) {
+  const tpl = findTemplate(name);
+  if (!tpl) return [];
+  return tpl[1].map(m => ({
+    id: uid(), name: m[0], unit: m[1],
+    perM2: m[2], useWall: m[3] === 1,
+    fixedQty: FIXED[m[0]] || 0, purchased: false
+  }));
+}
+
+function render() {
+  const room = selectedRoom();
+  document.getElementById('noRoom').style.display = room ? 'none' : 'block';
+  document.getElementById('content').style.display = room ? 'block' : 'none';
+  document.getElementById('toMat').style.display = room ? 'inline-flex' : 'none';
+  if (!room) return;
+
+  document.getElementById('banner').textContent = 'Geselecteerde ruimte: ' + room.name;
+
+  const sug = document.getElementById('suggestions');
+  sug.innerHTML = '';
+  TEMPLATES.forEach(t => {
+    const has = roomTasks().some(k => k.name.toLowerCase() === t[0].toLowerCase());
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (has ? ' on' : '');
+    b.textContent = t[0];
+    b.onclick = () => {
+      const ex = roomTasks().find(k => k.name.toLowerCase() === t[0].toLowerCase());
+      if (ex) { tasks = tasks.filter(k => k.id !== ex.id); if (activeTaskId === ex.id) { activeTaskId = null; save('klusplanner-actieve-klus', null); } }
+      else { tasks.push({ id: uid(), roomId: selectedId, name: t[0], done: false, length: '', width: '', height: '', materials: materialsFor(t[0]) }); }
+      save('klusplanner-klussen', tasks); render();
+    };
+    sug.appendChild(b);
+  });
+
+  const list = document.getElementById('taskList');
+  list.innerHTML = '';
+  const rt = roomTasks();
+  rt.forEach(t => {
+    const isActive = t.id === activeTaskId;
+    const div = document.createElement('div');
+    div.className = 'task' + (isActive ? ' active' : '');
+
+    const row = document.createElement('div');
+    row.className = 'task-row';
+
+    const cb = document.createElement('button');
+    cb.type = 'button';
+    cb.className = 'cb' + (t.done ? ' on' : '');
+    cb.textContent = '\u2713';
+    cb.onclick = () => { t.done = !t.done; save('klusplanner-klussen', tasks); render(); };
+
+    const nm = document.createElement('span');
+    nm.className = 'tname' + (t.done ? ' done' : '');
+    nm.textContent = t.name;
+
+    const matBtn = document.createElement('button');
+    matBtn.type = 'button';
+    matBtn.className = 'tbtn mat' + (isActive ? ' active' : '');
+    matBtn.textContent = isActive ? 'Actief' : 'Materialen';
+    matBtn.onclick = () => { activeTaskId = t.id; save('klusplanner-actieve-klus', activeTaskId); location.href = 'materialen.html'; };
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'tbtn del';
+    del.innerHTML = '&#128465;';
+    del.title = 'Klus verwijderen';
+    del.onclick = () => {
+      if (!confirm('Klus "' + t.name + '" verwijderen?')) return;
+      tasks = tasks.filter(k => k.id !== t.id);
+      if (activeTaskId === t.id) { activeTaskId = null; save('klusplanner-actieve-klus', null); }
+      save('klusplanner-klussen', tasks); render();
+    };
+
+    row.appendChild(cb); row.appendChild(nm); row.appendChild(matBtn); row.appendChild(del);
+    div.appendChild(row);
+
+    if (isActive) {
+      const box = document.createElement('div');
+      box.className = 'mats';
+      const mh = document.createElement('p'); mh.className = 'mh'; mh.textContent = 'Materialen van deze klus'; box.appendChild(mh);
+      (t.materials || []).forEach(m => {
+        const mr = document.createElement('div'); mr.className = 'mat-row';
+        const dot = document.createElement('span'); dot.className = 'dot';
+        const n = document.createElement('span'); n.style.flex = '1'; n.textContent = m.name;
+        const u = document.createElement('span'); u.className = 'u'; u.textContent = m.unit;
+        mr.appendChild(dot); mr.appendChild(n); mr.appendChild(u); box.appendChild(mr);
+      });
+      if (!(t.materials || []).length) {
+        const e = document.createElement('p'); e.className = 'empty'; e.style.fontSize = '13px'; e.textContent = 'Nog geen materialen.'; box.appendChild(e);
+      }
+      div.appendChild(box);
+    }
+    list.appendChild(div);
+  });
+  document.getElementById('noTasks').style.display = rt.length ? 'none' : 'block';
+  document.getElementById('counter').textContent = rt.length ? '(' + rt.filter(t => t.done).length + '/' + rt.length + ' afgevinkt)' : '';
+}
+
+document.getElementById('addForm').onsubmit = e => {
+  e.preventDefault();
+  const inp = document.getElementById('taskName');
+  const name = inp.value.trim();
+  if (!name || !selectedId) return;
+  tasks.push({ id: uid(), roomId: selectedId, name: name, done: false, length: '', width: '', height: '', materials: [] });
+  save('klusplanner-klussen', tasks);
+  inp.value = '';
+  render();
+};
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruimtes - De Digitale Klus- en Verbouwingsplanner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; min-height: 100vh; background-color: #f8fafc; background-image: radial-gradient(circle at 1px 1px, rgba(13,148,136,.12) 1px, transparent 0), linear-gradient(135deg, rgba(204,251,241,.6), rgba(255,255,255,.4) 50%, rgba(254,243,199,.5)); background-size: 24px 24px, 100% 100%; color: #1e293b; }
+  header { background: linear-gradient(90deg, #0284c7, #059669); color: #fff; padding: 20px 16px; box-shadow: 0 4px 12px rgba(2,132,199,.25); }
+  .head-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .logo { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  h1 { font-size: 20px; }
+  .sub { font-size: 13px; color: #bae6fd; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  nav { display: flex; gap: 6px; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 20px; }
+  nav a { flex: 1; text-align: center; padding: 10px 8px; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 600; color: #475569; }
+  nav a.active { background: linear-gradient(90deg, #0284c7, #059669); color: #fff; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 16px; }
+  .card h2 { font-size: 17px; margin-bottom: 6px; }
+  .hint { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid #bae6fd; background: #f0f9ff; color: #0c4a6e; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s; }
+  .chip:hover { border-color: #0ea5e9; }
+  .chip.on { background: #10b981; border-color: #10b981; color: #fff; }
+  .chip.out { border-color: #fcd34d; background: #fffbeb; color: #78350f; }
+  .chip.out.on { background: #10b981; border-color: #10b981; color: #fff; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  input, select { border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; font-size: 14px; outline: none; }
+  input:focus, select:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px #e0f2fe; }
+  input[type=text] { flex: 1; min-width: 160px; }
+  button.primary { background: #0284c7; color: #fff; border: none; border-radius: 8px; padding: 9px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  button.primary:hover { background: #0369a1; }
+  ul.list { list-style: none; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+  ul.list li { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid #f1f5f9; }
+  ul.list li:last-child { border-bottom: none; }
+  .badge { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; flex-shrink: 0; }
+  .badge.in { background: #0ea5e9; }
+  .badge.out { background: #f59e0b; }
+  .name { flex: 1; font-size: 14px; font-weight: 500; }
+  .loc { font-size: 12px; color: #94a3b8; }
+  .del { border: none; background: none; color: #94a3b8; font-size: 16px; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+  .del:hover { background: #fef2f2; color: #dc2626; }
+  .roombtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .roombtn.on { background: #10b981; border-color: #10b981; color: #fff; }
+  .banner { background: linear-gradient(90deg, #10b981, #14b8a6); color: #fff; border-radius: 16px; padding: 14px 20px; font-size: 14px; font-weight: 600; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(16,185,129,.3); }
+  .empty { color: #94a3b8; font-size: 14px; }
+  .next { display: inline-block; background: linear-gradient(90deg, #0284c7, #059669); color: #fff; text-decoration: none; border-radius: 12px; padding: 12px 22px; font-size: 14px; font-weight: 600; box-shadow: 0 2px 6px rgba(2,132,199,.3); }
+  footer { text-align: center; font-size: 12px; color: #94a3b8; padding-bottom: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="logo">&#128736;</div>
+    <div>
+      <h1>De Digitale Klus- en Verbouwingsplanner</h1>
+      <div class="sub">Pagina 1 van 3 &middot; Ruimtes</div>
+    </div>
+  </div>
+</header>
+<main>
+  <nav>
+    <a href="start.html" title="Startpagina">&#8962;</a>
+    <a class="active" href="ruimtes.html">Ruimtes</a>
+    <a href="klussen.html">Klussen</a>
+    <a href="materialen.html">Materialen &amp; Berekening</a>
+  </nav>
+
+  <div class="card">
+    <h2>Welke ruimtes ga je aanpakken?</h2>
+    <p class="hint">Vink aan of voeg hieronder je eigen ruimte toe. Bovenaan binnenruimtes, onderaan buitenruimtes.</p>
+    <div class="chips" id="suggestions"></div>
+    <form id="addForm">
+      <input type="text" id="roomName" placeholder="Eigen ruimte toevoegen...">
+      <select id="roomLoc">
+        <option value="inside">Binnen</option>
+        <option value="outside">Buiten</option>
+      </select>
+      <button class="primary" type="submit">Toevoegen</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Kies een ruimte</h2>
+    <p class="hint">De gekozen ruimte gebruik je op de volgende pagina's voor klussen en materialen.</p>
+    <div class="chips" id="roomPick"></div>
+    <p class="empty" id="noRooms" style="display:none">Vink eerst hierboven een of meer ruimtes aan.</p>
+  </div>
+
+  <div class="card">
+    <h2>Jouw ruimtes</h2>
+    <p class="hint">Overzicht van alle toegevoegde ruimtes. Je kunt ze hier ook weer verwijderen.</p>
+    <ul class="list" id="roomList"></ul>
+    <p class="empty" id="noList" style="display:none">Nog geen ruimtes toegevoegd.</p>
+  </div>
+
+  <p id="nextWrap" style="text-align:center"></p>
+</main>
+<footer>Alle gegevens worden lokaal op je apparaat opgeslagen.</footer>
+
+<script>
+const SUGGESTIONS = [
+  ['Woonkamer','inside'],['Keuken','inside'],['Badkamer','inside'],['Slaapkamer','inside'],
+  ['Kinderkamer','inside'],['Zolder','inside'],['Kelder','inside'],['Garage','inside'],
+  ['Hal / overloop','inside'],['Tuin','outside'],['Terras','outside'],['Balkon','outside'],
+  ['Oprit','outside'],['Schutting','outside'],['Gevel','outside'],['Tuinhuis / schuur','outside']
+];
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9));
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let rooms = load('klusplanner-ruimtes', []);
+let selectedId = load('klusplanner-geselecteerd', null);
+
+function render() {
+  const sug = document.getElementById('suggestions');
+  sug.innerHTML = '';
+  SUGGESTIONS.forEach(([name, loc]) => {
+    const has = rooms.some(r => r.name.toLowerCase() === name.toLowerCase());
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (loc === 'outside' ? ' out' : '') + (has ? ' on' : '');
+    b.textContent = (loc === 'outside' ? '\u2618 ' : '\u2302 ') + name;
+    b.onclick = () => {
+      const ex = rooms.find(r => r.name.toLowerCase() === name.toLowerCase());
+      if (ex) {
+        rooms = rooms.filter(r => r.id !== ex.id);
+        if (selectedId === ex.id) { selectedId = null; save('klusplanner-geselecteerd', null); }
+      } else {
+        rooms.push({ id: uid(), name: name, location: loc, done: false });
+      }
+      save('klusplanner-ruimtes', rooms); render();
+    };
+    sug.appendChild(b);
+  });
+
+  const pick = document.getElementById('roomPick');
+  pick.innerHTML = '';
+  rooms.forEach(r => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'roombtn' + (selectedId === r.id ? ' on' : '');
+    b.textContent = (r.location === 'outside' ? '\u2618 ' : '\u2302 ') + r.name;
+    b.onclick = () => { selectedId = selectedId === r.id ? null : r.id; save('klusplanner-geselecteerd', selectedId); render(); };
+    pick.appendChild(b);
+  });
+  document.getElementById('noRooms').style.display = rooms.length ? 'none' : 'block';
+
+  const list = document.getElementById('roomList');
+  list.innerHTML = '';
+  rooms.forEach(r => {
+    const li = document.createElement('li');
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + (r.location === 'outside' ? 'out' : 'in');
+    badge.textContent = r.location === 'outside' ? '\u2618' : '\u2302';
+    badge.title = r.location === 'outside' ? 'Buiten' : 'Binnen';
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = r.name;
+    const loc = document.createElement('span');
+    loc.className = 'loc';
+    loc.textContent = r.location === 'outside' ? 'Buiten' : 'Binnen';
+    const del = document.createElement('button');
+    del.className = 'del';
+    del.title = 'Verwijderen (ook de klussen in deze ruimte)';
+    del.innerHTML = '&#128465;';
+    del.onclick = () => {
+      if (!confirm('Ruimte "' + r.name + '" en bijbehorende klussen verwijderen?')) return;
+      rooms = rooms.filter(x => x.id !== r.id);
+      const tasks = load('klusplanner-klussen', []).filter(t => t.roomId !== r.id);
+      save('klusplanner-klussen', tasks);
+      if (selectedId === r.id) { selectedId = null; save('klusplanner-geselecteerd', null); }
+      save('klusplanner-ruimtes', rooms); render();
+    };
+    li.appendChild(badge); li.appendChild(name); li.appendChild(loc); li.appendChild(del);
+    list.appendChild(li);
+  });
+  document.getElementById('noList').style.display = rooms.length ? 'none' : 'block';
+
+  const wrap = document.getElementById('nextWrap');
+  wrap.innerHTML = '';
+  if (selectedId) {
+    const room = rooms.find(r => r.id === selectedId);
+    const a = document.createElement('a');
+    a.className = 'next';
+    a.href = 'klussen.html';
+    a.textContent = 'Verder naar klussen voor ' + room.name + ' \u2192';
+    wrap.appendChild(a);
+  }
+}
+
+document.getElementById('addForm').onsubmit = e => {
+  e.preventDefault();
+  const inp = document.getElementById('roomName');
+  const name = inp.value.trim();
+  if (!name) return;
+  rooms.push({ id: uid(), name: name, location: document.getElementById('roomLoc').value, done: false });
+  save('klusplanner-ruimtes', rooms);
+  inp.value = '';
+  render();
+};
+
+render();
+</script>
+</body>
+</html>

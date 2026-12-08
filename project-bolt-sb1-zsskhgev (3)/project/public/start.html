@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Startpagina - De Digitale Klus- en Verbouwingsplanner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; min-height: 100vh; background-color: #f8fafc; background-image: radial-gradient(circle at 1px 1px, rgba(13,148,136,.12) 1px, transparent 0), linear-gradient(135deg, rgba(204,251,241,.6), rgba(255,255,255,.4) 50%, rgba(254,243,199,.5)); background-size: 24px 24px, 100% 100%; color: #1e293b; }
+  header { background: #0f172a; color: #fff; padding: 28px 16px; box-shadow: 0 4px 16px rgba(15,23,42,.35); }
+  .head-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .logo { width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #2dd4bf, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 26px; color: #0f172a; box-shadow: 0 4px 12px rgba(45,212,191,.4); }
+  h1 { font-size: 22px; }
+  .sub { font-size: 13px; color: #bae6fd; margin-top: 2px; }
+  main { max-width: 960px; margin: 0 auto; padding: 28px 16px 60px; }
+  .welcome { text-align: center; margin-bottom: 28px; }
+  .welcome h2 { font-size: 20px; color: #134e4a; margin-bottom: 6px; }
+  .welcome p { font-size: 14px; color: #64748b; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card { display: block; background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.08); text-decoration: none; color: inherit; border: 2px solid transparent; transition: all .18s; position: relative; overflow: hidden; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(13,148,136,.18); }
+  .card .icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 14px; }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: #64748b; line-height: 1.5; }
+  .card .step { position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; }
+  .c-app .icon { background: linear-gradient(135deg, #ccfbf1, #cffafe); }
+  .c-app h3 { color: #134e4a; } .c-app .step { background: #ccfbf1; color: #0f766e; }
+  .c-1 .icon { background: #ccfbf1; } .c-1 h3 { color: #134e4a; } .c-1 .step { background: #ccfbf1; color: #0f766e; }
+  .c-2 .icon { background: #fffbeb; } .c-2 h3 { color: #78350f; } .c-2 .step { background: #fffbeb; color: #b45309; }
+  .c-3 .icon { background: #ecfeff; } .c-3 h3 { color: #155e75; } .c-3 .step { background: #ecfeff; color: #0e7490; }
+  .card:hover.c-app { border-color: #14b8a6; }
+  .card:hover.c-1 { border-color: #14b8a6; }
+  .card:hover.c-2 { border-color: #f59e0b; }
+  .card:hover.c-3 { border-color: #06b6d4; }
+  .go { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 600; }
+  .c-app .go { color: #0d9488; } .c-1 .go { color: #0d9488; } .c-2 .go { color: #d97706; } .c-3 .go { color: #0891b2; }
+  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; }
+  .stat { background: #fff; border-radius: 14px; padding: 12px 22px; box-shadow: 0 1px 3px rgba(0,0,0,.08); text-align: center; border-top: 3px solid #14b8a6; }
+  .stat .v { font-size: 22px; font-weight: 700; }
+  .stat .l { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; }
+  .s1 .v { color: #0f766e; } .s2 .v { color: #0891b2; } .s3 .v { color: #d97706; }
+  .s1 { border-top-color: #14b8a6; } .s2 { border-top-color: #06b6d4; } .s3 { border-top-color: #f59e0b; }
+  .tip { max-width: 640px; margin: 0 auto; text-align: center; font-size: 12px; color: #94a3b8; margin-top: 24px; }
+  footer { text-align: center; font-size: 12px; color: #94a3b8; padding-bottom: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="logo">&#128736;</div>
+    <div>
+      <h1>De Digitale Klus- en Verbouwingsplanner</h1>
+      <div class="sub">Kies waar je verder wilt</div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="welcome">
+    <h2>Welkom bij je verbouwingsplanner</h2>
+    <p>Werk in &eacute;&eacute;n overzichtelijke app met tabbladen, of los per stap met de aparte pagina's.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat s1"><div class="v" id="statRooms">0</div><div class="l">Ruimtes</div></div>
+    <div class="stat s2"><div class="v" id="statTasks">0</div><div class="l">Klussen</div></div>
+    <div class="stat s3"><div class="v" id="statDone">0</div><div class="l">Afgevinkt</div></div>
+  </div>
+
+  <div class="grid">
+    <a class="card c-app" href="index.html">
+      <span class="step">Aanbevolen</span>
+      <div class="icon">&#128736;</div>
+      <h3>Complete app met tabbladen</h3>
+      <p>Alles op &eacute;&eacute;n pagina: ruimtes, klussen en materialen met berekening, handig te schakelen via de tabbladen bovenaan.</p>
+      <span class="go">Open de app &#8594;</span>
+    </a>
+
+    <a class="card c-1" href="ruimtes.html">
+      <span class="step">Stap 1</span>
+      <div class="icon">&#8962;</div>
+      <h3>Ruimtes</h3>
+      <p>Vink aan welke ruimtes je gaat aanpakken (binnen of buiten) en voeg je eigen ruimtes toe.</p>
+      <span class="go">Naar pagina 1 &#8594;</span>
+    </a>
+
+    <a class="card c-2" href="klussen.html">
+      <span class="step">Stap 2</span>
+      <div class="icon">&#128295;</div>
+      <h3>Klussen</h3>
+      <p>Kies klussen uit de suggestielijst, voeg eigen klussen toe en vink ze af als ze klaar zijn.</p>
+      <span class="go">Naar pagina 2 &#8594;</span>
+    </a>
+
+    <a class="card c-3" href="materialen.html">
+      <span class="step">Stap 3</span>
+      <div class="icon">&#128230;</div>
+      <h3>Materialen &amp; Berekening</h3>
+      <p>Voer afmetingen in en zie automatisch hoeveel materiaal je nodig hebt. Exporteer de boodschappenlijst als PDF voor de bouwmarkt.</p>
+      <span class="go">Naar pagina 3 &#8594;</span>
+    </a>
+  </div>
+
+  <p class="tip">Alle gegevens worden lokaal op je apparaat opgeslagen en gedeeld tussen de app en de losse pagina's.</p>
+</main>
+<footer>De Digitale Klus- en Verbouwingsplanner</footer>
+
+<script>
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const rooms = load('klusplanner-ruimtes', []);
+const tasks = load('klusplanner-klussen', []);
+document.getElementById('statRooms').textContent = rooms.length;
+document.getElementById('statTasks').textContent = tasks.length;
+document.getElementById('statDone').textContent = tasks.filter(t => t.done).length;
+</script>
+</body>
+</html>

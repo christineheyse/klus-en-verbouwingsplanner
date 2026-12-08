@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>De Digitale Klus- en Verbouwingsplanner</title>
+<meta name="claude:search" content="Nederlandstalige klusplanner en verbouwingsplanner. Je voegt ruimtes toe, kiest klussen, rekent oppervlakte en inhoud uit en krijgt automatisch een materiaallijst met hoeveelheden. Kleurrijk dashboard met tabbladen, alles wordt bewaard in je browser. Lijkt op een bouwcalculator of to-dolijst voor doe-het-zelvers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#22224a;--mut:#6a6c8f;--line:#e3e5f3;--soft:#eef0fb;--teal:#12b3a0;--orange:#ff7a29;--blue:#3a7bff;--yellow:#ffc933;--pink:#ff5c8a;--acc:var(--teal);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14142b;--card:#1f1f3f;--ink:#f0f0ff;--mut:#a3a5cc;--line:#33335c;--soft:#2a2a52}}
+:root[data-theme="dark"]{--bg:#14142b;--card:#1f1f3f;--ink:#f0f0ff;--mut:#a3a5cc;--line:#33335c;--soft:#2a2a52}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;margin:0;line-height:1.15}
+.wrap{max-width:1000px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(120deg,#3a7bff,#12b3a0 60%,#ffc933);color:#fff;border-radius:22px;padding:22px 20px}
+.hero h1{font-size:clamp(1.5rem,5vw,2.3rem);text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.hero p{margin:6px 0 16px;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:rgba(255,255,255,.22);border-radius:14px;padding:10px 12px}
+.stat b{font:600 1.6rem Fredoka,system-ui,sans-serif;display:block}
+.stat span{font-size:.85rem}
+.bar{height:8px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .3s}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 12px}
+.tab{border:0;border-radius:14px;padding:10px 16px;font:600 1rem Fredoka,system-ui,sans-serif;background:var(--card);color:var(--ink);cursor:pointer;border-bottom:4px solid var(--c)}
+.tab.on{background:var(--c);color:#fff}
+.tab[data-v=ruimtes]{--c:var(--teal)}.tab[data-v=klussen]{--c:var(--orange)}.tab[data-v=materiaal]{--c:var(--blue)}
+.pick{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:700}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 11px;min-width:0}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;border-top:5px solid var(--acc);box-shadow:0 2px 0 var(--line)}
+.card h2{font-size:1.25rem;margin-bottom:4px}
+.card>p{color:var(--mut);margin:0 0 12px}
+.v-ruimtes{--acc:var(--teal)}.v-klussen{--acc:var(--orange)}.v-materiaal{--acc:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:6px 13px;font:inherit;font-weight:600;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input[type=text]{flex:1;min-width:150px}
+.btn{border:0;border-radius:12px;padding:10px 16px;background:var(--acc);color:#fff;font:600 1rem Fredoka,system-ui,sans-serif;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.sm{padding:6px 10px;font-size:.9rem}
+.btn.del{background:transparent;color:var(--pink);padding:4px 9px;font-size:1.2rem}
+ul{list-style:none;margin:0;padding:0}
+li.it{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--line)}
+li.it:last-child{border:0}
+li.it .t{flex:1;min-width:0}li.it small{display:block;color:var(--mut)}
+li.done .t b{text-decoration:line-through;color:var(--mut)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.qty{font:600 1.05rem Fredoka,system-ui,sans-serif;color:var(--acc);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.grid label{font-size:.85rem;font-weight:700;color:var(--mut);display:grid;gap:4px}
+.grid input{width:100%}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.tile{border-radius:14px;padding:10px 12px;color:#fff}
+.tile b{font:600 1.5rem Fredoka,system-ui,sans-serif;display:block}.tile span{font-size:.85rem}
+.t1{background:var(--teal)}.t2{background:var(--orange)}.t3{background:var(--pink)}.t4{background:var(--blue)}
+.empty{text-align:center;padding:26px 10px;color:var(--mut)}
+.ft{text-align:center;margin:20px 0}
+.scroll{overflow-x:auto}
+@media(max-width:560px){.pick{margin-left:0;width:100%}.pick select{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>🛠️ De Digitale Klus- en Verbouwingsplanner</h1>
+<p>Plan je ruimtes, vink je klussen af en weet precies wat je moet kopen.</p>
+<div class="stats" id="stats"></div>
+<div class="bar"><i id="prog" style="width:0"></i></div>
+</header>
+<nav id="nav"></nav>
+<main id="view"></main>
+<div class="ft"><button class="btn ghost sm" data-act="reset" id="rst">Alles wissen</button></div>
+</div>
+<script>
+var KEY='klusplanner.v1';
+var S={rooms:[],tasks:[],mats:[],bought:{},active:null,tab:'ruimtes',verlies:10,q:{l:4,b:3,h:2.5},wipe:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object')Object.assign(S,p);S.wipe=false}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(s){return document.querySelector(s)};
+var uid=function(){return Math.random().toString(36).slice(2,9)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var f=function(n){return Number(n).toLocaleString('nl-BE',{maximumFractionDigits:2})};
+
+var RS=[['Woonkamer','🛋️'],['Keuken','🍳'],['Badkamer','🛁'],['Toilet','🚽'],['Slaapkamer','🛏️'],['Kinderkamer','🧸'],['Bureau','💻'],['Gang','🚪'],['Trap','🪜'],['Zolder','🏠'],['Kelder','🧱'],['Garage','🚗'],['Tuin','🌳'],['Terras','☀️'],['Oprit','🛣️'],['Gevel','🏡'],['Dak','🔺']];
+var OUT=['Tuin','Terras','Oprit','Gevel','Dak'];
+/* materialen: [naam, eenheid, basis, factor, verlies?] basis: vloer, wand, omtrek, volume of vast */
+var T={
+'Muren schilderen':{e:'🎨',m:[['Muurverf (2 lagen)','L','wand',.25],['Primer','L','wand',.1],['Afplaktape','rol','omtrek',.04],['Verfroller en penselen','stuks','vast',1],['Afdekfolie','rol','vast',1]]},
+'Plafond schilderen':{e:'🖌️',m:[['Plafondverf (2 lagen)','L','vloer',.25],['Afplaktape','rol','omtrek',.04],['Roller met verlengsteel','stuks','vast',1]]},
+'Vloer leggen (laminaat)':{e:'🪵',m:[['Laminaat','m²','vloer',1,1],['Ondervloer','m²','vloer',1.05],['Plinten','m','omtrek',1.05],['Plintclips','stuks','omtrek',2]]},
+'Vloer betegelen':{e:'🔲',m:[['Vloertegels','m²','vloer',1,1],['Tegellijm','kg','vloer',5],['Voegmortel','kg','vloer',.6],['Tegelkruisjes','pak','vast',2]]},
+'Wand betegelen':{e:'🧩',m:[['Wandtegels','m²','wand',1,1],['Tegellijm','kg','wand',4],['Voegmortel','kg','wand',.5],['Siliconenkit','tube','vast',2]]},
+'Behangen':{e:'🌸',m:[['Behang (5,3 m² per rol)','rol','wand',.19,1],['Behanglijm','pak','wand',.03]]},
+'Wanden stucen':{e:'🧱',m:[['Stucmortel','kg','wand',3],['Hechtprimer','L','wand',.1],['Pleisterspaan','stuks','vast',1]]},
+'Gipswand plaatsen':{e:'🏗️',m:[['Gipsplaten (3,12 m² per plaat)','stuks','wand',.32,1],['Metalen profielen (3 m)','stuks','wand',.45],['Schroeven','pak','vast',1],['Voegband','rol','vast',1],['Voegmiddel','kg','wand',.4]]},
+'Dak isoleren':{e:'🧊',m:[['Isolatieplaten','m²','vloer',1,1],['Dampscherm','m²','vloer',1.1],['Isolatietape','rol','vast',2]]},
+'Plinten plaatsen':{e:'📏',m:[['Plinten','m','omtrek',1.05],['Montagekit','tube','vast',2]]},
+'Terras aanleggen':{e:'☀️',m:[['Terrastegels','m²','vloer',1,1],['Zand (5 cm ophoging)','m³','vloer',.05],['Voegzand','kg','vloer',1.5]]},
+'Gras zaaien':{e:'🌱',m:[['Graszaad','kg','vloer',.035],['Teelaarde','m³','vloer',.03],['Gazonmeststof','kg','vloer',.03]]},
+'Gevel schilderen':{e:'🏡',m:[['Gevelverf (2 lagen)','L','wand',.25],['Primer','L','wand',.1],['Afdekzeil','stuks','vast',2]]},
+'Omheining plaatsen':{e:'🚧',m:[['Palen','stuks','omtrek',.45],['Schermen of gaas','m','omtrek',1],['Betonmortel (zak 25 kg)','zak','omtrek',.5]]},
+'Kraan vervangen':{e:'🚰',m:[['Kraan','stuks','vast',1],['Flexibele slangen','stuks','vast',2],['Teflontape','rol','vast',1],['Siliconenkit','tube','vast',1]]},
+'Stopcontacten vervangen':{e:'🔌',m:[['Stopcontacten','stuks','vast',4],['Afdekramen','stuks','vast',4],['Spanningszoeker','stuks','vast',1]]},
+'Verlichting plaatsen':{e:'💡',m:[['Lichtpunten','stuks','vast',4],['Lasdoppen','stuks','vast',8],['Lampen','stuks','vast',4]]}
+};
+
+function room(id){return S.rooms.find(function(r){return r.id===(id||S.active)})}
+function calc(r,o){var l=+r.l||0,b=+r.b||0,h=+r.h||0,a=+r.a||0;return{vloer:l*b,wand:Math.max(0,2*(l+b)*h-a),omtrek:2*(l+b),volume:l*b*h}}
+function rnd(q,u){if(['stuks','rol','pak','tube','zak'].indexOf(u)>-1)return Math.ceil(q-1e-9);if(u==='m³')return Math.ceil(q*100-1e-9)/100;return Math.ceil(q*10-1e-9)/10}
+function matsFor(r){
+ var c=calc(r),map={},out=[];
+ S.tasks.filter(function(t){return t.room===r.id&&T[t.name]}).forEach(function(t){
+  T[t.name].m.forEach(function(m){
+   var k=m[0]+'|'+m[1],q=m[2]==='vast'?m[3]:c[m[2]]*m[3]*(m[4]?1+S.verlies/100:1);
+   if(!map[k]){map[k]={key:k,name:m[0],unit:m[1],q:0,from:[]};out.push(map[k])}
+   map[k].q+=q;if(map[k].from.indexOf(t.name)<0)map[k].from.push(t.name)})});
+ out.forEach(function(o){o.q=rnd(o.q,o.unit)});
+ S.mats.filter(function(m){return m.room===r.id}).forEach(function(m){out.push({key:'m'+m.id,id:m.id,name:m.name,unit:m.unit,q:m.q,from:['eigen toevoeging'],manual:1})});
+ return out}
+
+function stats(){
+ var td=S.tasks.filter(function(t){return t.done}).length,tt=S.tasks.length,buy=0;
+ S.rooms.forEach(function(r){matsFor(r).forEach(function(m){if(!S.bought[r.id+'|'+m.key])buy++})});
+ $('#stats').innerHTML='<div class="stat"><b>'+S.rooms.length+'</b><span>ruimtes</span></div><div class="stat"><b>'+td+'/'+tt+'</b><span>klussen klaar</span></div><div class="stat"><b>'+buy+'</b><span>materialen te kopen</span></div>';
+ $('#prog').style.width=(tt?td/tt*100:0)+'%';
+ $('#rst').textContent=S.wipe?'Zeker weten? Klik nogmaals':'Alles wissen'}
+
+function nav(){
+ var h=[['ruimtes','🏠 Ruimtes'],['klussen','✅ Klussen'],['materiaal','🧰 Materiaal en berekening']].map(function(t){return'<button class="tab'+(S.tab===t[0]?' on':'')+'" data-act="tab" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('');
+ if(S.rooms.length)h+='<label class="pick">Werkruimte <select data-act="room">'+S.rooms.map(function(r){return'<option value="'+r.id+'"'+(r.id===S.active?' selected':'')+'>'+esc(r.icon+' '+r.name)+'</option>'}).join('')+'</select></label>';
+ $('#nav').innerHTML=h}
+
+function vRuimtes(){
+ var has=function(n){return S.rooms.some(function(r){return r.name===n})};
+ var chip=function(g){return'<button class="chip'+(has(g[0])?' on':'')+'" data-act="sugRoom" data-n="'+g[0]+'" data-i="'+g[1]+'">'+g[1]+' '+g[0]+'</button>'};
+ var ins=RS.filter(function(g){return OUT.indexOf(g[0])<0}),out=RS.filter(function(g){return OUT.indexOf(g[0])>-1});
+ return'<div class="card"><h2>Kies je ruimtes in huis</h2><p>Tik om een ruimte aan of uit te vinken.</p><div class="chips">'+ins.map(chip).join('')+'</div></div>'+
+ '<div class="card"><h2>Kies buiten het huis</h2><div class="chips">'+out.map(chip).join('')+'</div></div>'+
+ '<div class="card"><h2>Eigen ruimte toevoegen</h2><div class="row"><input type="text" id="nr" placeholder="Bijvoorbeeld wasplaats, veranda of carport" data-enter="addRoom"><button class="btn" data-act="addRoom">Ruimte toevoegen</button></div></div>'+
+ '<div class="card"><h2>Jouw ruimtes</h2>'+(S.rooms.length?'<ul>'+S.rooms.map(function(r){var n=S.tasks.filter(function(t){return t.room===r.id}).length;
+  return'<li class="it"><span style="font-size:1.6rem">'+r.icon+'</span><div class="t"><b>'+esc(r.name)+'</b><small>'+n+' klus'+(n===1?'':'sen')+(r.id===S.active?' · werkruimte':'')+'</small></div>'+(r.id===S.active?'':'<button class="btn ghost sm" data-act="pick" data-id="'+r.id+'">Kies</button>')+'<button class="btn del" aria-label="Verwijder '+esc(r.name)+'" data-act="delRoom" data-id="'+r.id+'">✕</button></li>'}).join('')+'</ul>':'<div class="empty">Nog geen ruimtes. Vink er hierboven een aan.</div>')+'</div>'+(S.rooms.length?'<div class="ft"><button class="btn" data-act="tab" data-v="klussen">Volgende: klussen kiezen</button></div>':'')}
+
+function needRoom(){return'<div class="card"><div class="empty"><div style="font-size:2.5rem">🏠</div><p>Voeg eerst een ruimte toe om hier verder te gaan.</p><button class="btn" data-act="tab" data-v="ruimtes">Naar ruimtes</button></div></div>'}
+
+function vKlussen(){
+ var r=room();if(!r)return needRoom();
+ var mine=S.tasks.filter(function(t){return t.room===r.id});
+ var has=function(n){return mine.some(function(t){return t.name===n})};
+ var done=mine.filter(function(t){return t.done}).length;
+ return'<div class="card"><h2>Voorgestelde klussen voor '+esc(r.icon+' '+r.name)+'</h2><p>Vink aan wat je wilt doen. De materialen worden meteen berekend.</p><div class="chips">'+Object.keys(T).map(function(n){return'<button class="chip'+(has(n)?' on':'')+'" data-act="sugTask" data-n="'+esc(n)+'">'+T[n].e+' '+n+'</button>'}).join('')+'</div></div>'+
+ '<div class="card"><h2>Eigen klus toevoegen</h2><div class="row"><input type="text" id="nt" placeholder="Bijvoorbeeld deur afschuren" data-enter="addTask"><button class="btn" data-act="addTask">Klus toevoegen</button></div></div>'+
+ '<div class="card"><h2>Klussenlijst'+(mine.length?' ('+done+' van '+mine.length+' klaar)':'')+'</h2>'+(mine.length?'<ul>'+mine.map(function(t){return'<li class="it'+(t.done?' done':'')+'"><input type="checkbox" data-act="done" data-id="'+t.id+'"'+(t.done?' checked':'')+' aria-label="Klaar"><div class="t"><b>'+((T[t.name]||{}).e||'🔧')+' '+esc(t.name)+'</b></div><button class="btn del" aria-label="Verwijder klus" data-act="delTask" data-id="'+t.id+'">✕</button></li>'}).join('')+'</ul>':'<div class="empty">Nog geen klussen in deze ruimte. Kies er een hierboven.</div>')+'</div><div class="ft row" style="justify-content:center"><button class="btn ghost" data-act="tab" data-v="ruimtes">Terug naar ruimtes</button><button class="btn" data-act="tab" data-v="materiaal">Volgende: materiaal bekijken</button></div>'}
+
+function vMateriaal(){
+ var r=room();if(!r)return needRoom();
+ var inp=function(k,l,v,st){return'<label>'+l+'<input type="number" inputmode="decimal" min="0" step="'+(st||.1)+'" data-dim="'+k+'" value="'+(v||'')+'" placeholder="0"></label>'};
+ return'<div class="card"><h2>Afmetingen van '+esc(r.icon+' '+r.name)+'</h2><p>Geef de maten in meter. Alles hieronder rekent automatisch mee.</p><div class="grid">'+inp('l','Lengte (m)',r.l)+inp('b','Breedte (m)',r.b)+inp('h','Hoogte (m)',r.h)+inp('a','Aftrek deuren en ramen (m²)',r.a)+inp('v','Extra verlies (%)',S.verlies,1)+'</div><div class="res" id="res"></div></div>'+
+ '<div class="card"><h2>Materiaallijst</h2><p>Samengesteld uit de klussen in deze ruimte. Vink af wat je al hebt gekocht.</p><div id="mats"></div>'+
+ '<div class="row" style="margin-top:12px"><input type="text" id="nm" placeholder="Eigen materiaal" data-enter="addMat"><input type="number" id="nq" min="0" step="any" placeholder="Aantal" style="width:90px"><select id="nu"><option>stuks</option><option>m²</option><option>m</option><option>m³</option><option>L</option><option>kg</option><option>rol</option><option>pak</option></select><button class="btn" data-act="addMat">Toevoegen</button></div></div>'+
+ '<div class="card"><h2>Plan afdrukken</h2><p>Maak een PDF van al je ruimtes, klussen en materiaallijsten. Open de PDF daarna en print hem.</p><div class="row"><button class="btn ghost" data-act="tab" data-v="klussen">Terug naar klussen</button><button class="btn" data-act="pdf">📄 PDF maken</button></div><p id="pdfmsg" role="status" style="margin:10px 0 0"></p></div>'+
+'<div class="card"><h2>Snelle berekening</h2><p>Los van je ruimtes: reken snel een oppervlakte of inhoud uit.</p><div class="grid">'+
+ ['l','b','h'].map(function(k,i){return'<label>'+['Lengte (m)','Breedte (m)','Hoogte (m)'][i]+'<input type="number" inputmode="decimal" min="0" step=".1" data-q="'+k+'" value="'+(S.q[k]||'')+'"></label>'}).join('')+'</div><div class="res" id="qres"></div></div>'}
+
+function tiles(c,id){
+ $(id).innerHTML=[['t1','Vloer of plafond','m²',c.vloer],['t2','Wanden','m²',c.wand],['t3','Omtrek','m',c.omtrek],['t4','Inhoud','m³',c.volume]].map(function(t){return'<div class="tile '+t[0]+'"><b>'+f(t[3])+' '+t[2]+'</b><span>'+t[1]+'</span></div>'}).join('')}
+function drawRes(){var r=room();if(!r||!$('#res'))return;tiles(calc(r),'#res');drawMats()}
+function drawQ(){if($('#qres'))tiles(calc(S.q),'#qres')}
+function drawMats(){
+ var r=room(),el=$('#mats');if(!r||!el)return;var ms=matsFor(r);
+ el.innerHTML=ms.length?'<ul>'+ms.map(function(m){var b=S.bought[r.id+'|'+m.key];
+  return'<li class="it'+(b?' done':'')+'"><input type="checkbox" data-act="buy" data-k="'+esc(m.key)+'"'+(b?' checked':'')+' aria-label="Gekocht"><div class="t"><b>'+esc(m.name)+'</b><small>'+esc(m.from.join(', '))+'</small></div><span class="qty">'+(m.q>0?f(m.q)+' '+m.unit:'vul maten in')+'</span>'+(m.manual?'<button class="btn del" aria-label="Verwijder materiaal" data-act="delMat" data-id="'+m.id+'">✕</button>':'')+'</li>'}).join('')+'</ul>':'<div class="empty">Nog geen materialen. Kies klussen of voeg zelf materiaal toe.</div>';
+ stats()}
+
+function render(){
+ nav();stats();
+ var v=$('#view');v.className='v-'+S.tab;
+ v.innerHTML=S.tab==='ruimtes'?vRuimtes():S.tab==='klussen'?vKlussen():vMateriaal();
+ if(S.tab==='materiaal'){drawRes();drawQ()}}
+
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-act]');if(!el||el.tagName==='SELECT')return;
+ var a=el.dataset.act,d=el.dataset,r=room();
+ if(a!=='reset')S.wipe=false;
+ if(a==='pdf')return pdf();
+ if(a==='tab'){S.tab=d.v;window.scrollTo(0,0)}
+ else if(a==='sugRoom'){var ex=S.rooms.find(function(x){return x.name===d.n});
+  if(ex){S.rooms=S.rooms.filter(function(x){return x!==ex});S.tasks=S.tasks.filter(function(t){return t.room!==ex.id});S.mats=S.mats.filter(function(t){return t.room!==ex.id});if(S.active===ex.id)S.active=S.rooms[0]?S.rooms[0].id:null}
+  else{var n={id:uid(),name:d.n,icon:d.i,l:0,b:0,h:OUT.indexOf(d.n)>-1?0:2.5,a:0};S.rooms.push(n);if(!S.active)S.active=n.id}}
+ else if(a==='addRoom'){var i=$('#nr'),nm=i.value.trim();if(!nm)return i.focus();var n2={id:uid(),name:nm,icon:'📍',l:0,b:0,h:2.5,a:0};S.rooms.push(n2);S.active=n2.id}
+ else if(a==='delRoom'){S.rooms=S.rooms.filter(function(x){return x.id!==d.id});S.tasks=S.tasks.filter(function(t){return t.room!==d.id});S.mats=S.mats.filter(function(t){return t.room!==d.id});if(S.active===d.id)S.active=S.rooms[0]?S.rooms[0].id:null}
+ else if(a==='pick')S.active=d.id;
+ else if(a==='sugTask'){var t=S.tasks.find(function(x){return x.room===r.id&&x.name===d.n});if(t)S.tasks=S.tasks.filter(function(x){return x!==t});else S.tasks.push({id:uid(),room:r.id,name:d.n,done:false})}
+ else if(a==='addTask'){var i2=$('#nt'),nm2=i2.value.trim();if(!nm2)return i2.focus();S.tasks.push({id:uid(),room:r.id,name:nm2,done:false})}
+ else if(a==='done'){var t2=S.tasks.find(function(x){return x.id===d.id});t2.done=!t2.done}
+ else if(a==='delTask')S.tasks=S.tasks.filter(function(x){return x.id!==d.id});
+ else if(a==='buy'){var k=r.id+'|'+d.k;if(S.bought[k])delete S.bought[k];else S.bought[k]=1;save();return drawMats()}
+ else if(a==='addMat'){var nn=$('#nm'),q=parseFloat($('#nq').value.replace(',','.'));if(!nn.value.trim())return nn.focus();S.mats.push({id:uid(),room:r.id,name:nn.value.trim(),q:q>0?q:1,unit:$('#nu').value})}
+ else if(a==='delMat')S.mats=S.mats.filter(function(x){return x.id!==d.id});
+ else if(a==='reset'){if(!S.wipe){S.wipe=true;return stats()}
+  S.rooms=[];S.tasks=[];S.mats=[];S.bought={};S.active=null;S.wipe=false}
+ save();render()});
+document.addEventListener('change',function(e){if(e.target.dataset.act==='room'){S.active=e.target.value;save();render()}});
+document.addEventListener('input',function(e){
+ var t=e.target,v=parseFloat(String(t.value).replace(',','.'));if(!(v>=0))v=0;
+ if(t.dataset.dim==='v'){S.verlies=v;save();return drawRes()}
+ if(t.dataset.dim){room()[t.dataset.dim]=v;save();return drawRes()}
+ if(t.dataset.q){S.q[t.dataset.q]=v;save();drawQ()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset.enter){var b=document.querySelector('[data-act="'+e.target.dataset.enter+'"]');if(b)b.click()}});
+var DL=null;
+try{if(window.claude&&claude.use)claude.use('downloads').then(function(d){DL=d},function(){})}catch(e){}
+function pe(s){return String(s).replace(/[^\x20-\xFF]/g,'').replace(/[\\()]/g,'\\$&')}
+function makePdf(){
+ var L=[];
+ L.push({t:'Klus- en verbouwingsplanner',s:20,b:1});
+ L.push({t:'Gemaakt op '+new Date().toLocaleDateString('nl-BE'),s:10});
+ S.rooms.forEach(function(r){
+  var c=calc(r);
+  L.push({t:r.name,s:15,b:1,pre:14});
+  L.push({t:'Afmetingen: '+f(r.l)+' x '+f(r.b)+' x '+f(r.h)+' m, aftrek '+f(r.a)+' m2',s:10});
+  L.push({t:'Vloer '+f(c.vloer)+' m2, wanden '+f(c.wand)+' m2, omtrek '+f(c.omtrek)+' m, inhoud '+f(c.volume)+' m3',s:10});
+  var ts=S.tasks.filter(function(t){return t.room===r.id});
+  L.push({t:'Klussen',s:12,b:1,pre:6});
+  if(!ts.length)L.push({t:'Geen klussen gekozen',s:11,x:60});
+  ts.forEach(function(t){L.push({t:(t.done?'[x] ':'[  ] ')+t.name.slice(0,70),s:11,x:60})});
+  L.push({t:'Materialen',s:12,b:1,pre:6});
+  var ms=matsFor(r);
+  if(!ms.length)L.push({t:'Geen materialen',s:11,x:60});
+  ms.forEach(function(m){L.push({t:(S.bought[r.id+'|'+m.key]?'[x] ':'[  ] ')+m.name.slice(0,60),s:11,x:60,q:m.q>0?f(m.q)+' '+m.unit:'maten nodig'})});
+ });
+ var pages=[[]],y=792;
+ L.forEach(function(l){
+  var h=l.s+5+(l.pre||0);
+  if(y-h<50){pages.push([]);y=792}
+  y-=h;var ops=pages[pages.length-1],fn='/F'+(l.b?2:1)+' '+l.s+' Tf ';
+  ops.push('BT '+fn+(l.x||50)+' '+y+' Td ('+pe(l.t)+') Tj ET');
+  if(l.q)ops.push('BT '+fn+'420 '+y+' Td ('+pe(l.q)+') Tj ET')});
+ var objs=['<</Type/Catalog/Pages 2 0 R>>','','<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'],kids=[];
+ pages.forEach(function(p,i){
+  var s=p.join('\n');kids.push((5+2*i)+' 0 R');
+  objs.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+(6+2*i)+' 0 R>>');
+  objs.push('<</Length '+s.length+'>>\nstream\n'+s+'\nendstream')});
+ objs[1]='<</Type/Pages/Kids['+kids.join(' ')+']/Count '+pages.length+'>>';
+ var out='%PDF-1.4\n',offs=[];
+ objs.forEach(function(o,i){offs.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ var x=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+ offs.forEach(function(o){out+=('0000000000'+o).slice(-10)+' 00000 n \n'});
+ out+='trailer\n<</Size '+(objs.length+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF';
+ var u=new Uint8Array(out.length);for(var i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
+ return new Blob([u],{type:'application/pdf'})}
+function pdf(){
+ var m=$('#pdfmsg');
+ if(!S.rooms.length){m.textContent='Voeg eerst een ruimte toe.';return}
+ if(!DL){m.textContent='PDF opslaan werkt hier niet. Open de pagina in claude.ai of in je browser.';return}
+ m.textContent='PDF wordt gemaakt…';
+ DL.save({filename:'klusplanner.pdf',data:makePdf()}).then(function(){m.textContent='PDF opgeslagen. Open het bestand om te printen.'},function(e){m.textContent=e&&e.code==='declined'?'Opslaan geannuleerd.':'Opslaan is niet gelukt. Probeer het opnieuw.'})}
+if(!room()&&S.rooms.length)S.active=S.rooms[0].id;
+render();
+</script>
+</body>
+</html>

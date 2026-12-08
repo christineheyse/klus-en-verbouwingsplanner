@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materialen &amp; Berekening - De Digitale Klus- en Verbouwingsplanner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; min-height: 100vh; background-color: #f8fafc; background-image: radial-gradient(circle at 1px 1px, rgba(13,148,136,.12) 1px, transparent 0), linear-gradient(135deg, rgba(204,251,241,.6), rgba(255,255,255,.4) 50%, rgba(254,243,199,.5)); background-size: 24px 24px, 100% 100%; color: #1e293b; }
+  header { background: linear-gradient(90deg, #0284c7, #059669); color: #fff; padding: 20px 16px; box-shadow: 0 4px 12px rgba(2,132,199,.25); }
+  .head-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .logo { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  h1 { font-size: 20px; }
+  .sub { font-size: 13px; color: #bae6fd; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  nav { display: flex; gap: 6px; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 20px; }
+  nav a { flex: 1; text-align: center; padding: 10px 8px; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 600; color: #475569; }
+  nav a.active { background: linear-gradient(90deg, #0284c7, #059669); color: #fff; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 16px; }
+  .card h2 { font-size: 17px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .hint { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip { border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .chip.on { background: #10b981; border-color: #10b981; color: #fff; }
+  ul.list { list-style: none; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+  ul.list li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+  ul.list li:last-child { border-bottom: none; }
+  .cb { width: 20px; height: 20px; border: 2px solid #cbd5e1; border-radius: 5px; background: #fff; cursor: pointer; flex-shrink: 0; color: transparent; font-size: 12px; }
+  .cb.on { background: #10b981; border-color: #10b981; color: #fff; }
+  .mname { flex: 1; font-weight: 500; }
+  .mname.done { color: #94a3b8; text-decoration: line-through; }
+  .del { border: none; background: none; color: #94a3b8; font-size: 15px; cursor: pointer; padding: 3px 7px; border-radius: 6px; }
+  .del:hover { background: #fef2f2; color: #dc2626; }
+  .dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 560px) { .dims { grid-template-columns: 1fr; } }
+  .dims label { font-size: 12px; font-weight: 600; color: #475569; display: block; }
+  .dims input { width: 100%; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; font-size: 14px; outline: none; }
+  .dims input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px #e0f2fe; }
+  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 560px) { .areas { grid-template-columns: 1fr; } }
+  .area { border-radius: 12px; padding: 12px 14px; }
+  .area .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .area .val { font-size: 20px; font-weight: 700; }
+  .a1 { background: #f0f9ff; } .a1 .lbl { color: #0369a1; } .a1 .val { color: #0c4a6e; }
+  .a2 { background: #fffbeb; } .a2 .lbl { color: #b45309; } .a2 .val { color: #78350f; }
+  .a3 { background: #f0fdf4; } .a3 .lbl { color: #047857; } .a3 .val { color: #064e3b; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+  thead th { text-align: left; background: #f8fafc; color: #64748b; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding: 9px 12px; }
+  tbody td { padding: 9px 12px; border-top: 1px solid #f1f5f9; }
+  td.q { text-align: right; font-weight: 700; white-space: nowrap; }
+  td.n { color: #94a3b8; font-size: 11px; white-space: nowrap; }
+  .empty { color: #94a3b8; font-size: 14px; }
+  .banner { background: linear-gradient(90deg, #10b981, #14b8a6); color: #fff; border-radius: 16px; padding: 14px 20px; font-size: 14px; font-weight: 600; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(16,185,129,.3); }
+  .navbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .navbtns a, .navbtns button { display: inline-flex; align-items: center; gap: 6px; border: none; background: #fff; border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,.08); cursor: pointer; }
+  .navbtns .blue { color: #0369a1; } .navbtns .amber { color: #b45309; }
+  .navbtns .pdf { background: linear-gradient(90deg, #0284c7, #059669); color: #fff; }
+  .center { text-align: center; padding: 30px 16px; }
+  .center .icon { font-size: 40px; color: #cbd5e1; }
+  footer { text-align: center; font-size: 12px; color: #94a3b8; padding-bottom: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="logo">&#128736;</div>
+    <div>
+      <h1>De Digitale Klus- en Verbouwingsplanner</h1>
+      <div class="sub">Pagina 3 van 3 &middot; Materialen &amp; Berekening</div>
+    </div>
+  </div>
+</header>
+<main>
+  <nav>
+    <a href="start.html" title="Startpagina">&#8962;</a>
+    <a href="ruimtes.html">Ruimtes</a>
+    <a href="klussen.html">Klussen</a>
+    <a class="active" href="materialen.html">Materialen &amp; Berekening</a>
+  </nav>
+
+  <div class="navbtns">
+    <a class="blue" href="ruimtes.html">&#8592; Terug naar ruimtes</a>
+    <a class="amber" href="klussen.html">&#43; Klus toevoegen</a>
+    <button class="pdf" id="pdfBtn" style="display:none">&#128424; Exporteer als PDF</button>
+  </div>
+
+  <div id="noTasks" class="card center" style="display:none">
+    <div class="icon">&#128230;</div>
+    <p class="empty">Voeg eerst klussen toe op het tabblad Klussen, dan verschijnen hier de materialen en de berekening.</p>
+  </div>
+
+  <div id="content">
+    <div class="banner" id="banner"></div>
+
+    <div class="card">
+      <h2>&#128230; Materialenlijst</h2>
+      <div class="chips" id="taskChips"></div>
+      <ul class="list" id="matList"></ul>
+      <p class="empty" id="noMats" style="display:none">Geen materialen voor deze klus. Voeg ze toe via het tabblad Klussen.</p>
+    </div>
+
+    <div class="card">
+      <h2>&#128207; Afmetingen &amp; berekening</h2>
+      <p class="hint">Vul de afmetingen in, de benodigde hoeveelheden worden automatisch berekend.</p>
+      <div class="dims">
+        <div><label>Lengte (m)</label><input type="number" min="0" step="0.01" id="dLen" placeholder="0,00"></div>
+        <div><label>Breedte (m)</label><input type="number" min="0" step="0.01" id="dWid" placeholder="0,00"></div>
+        <div><label>Hoogte (m)</label><input type="number" min="0" step="0.01" id="dHei" placeholder="0,00"></div>
+      </div>
+      <div class="areas" id="areas" style="display:none">
+        <div class="area a1"><div class="lbl">Vloeroppervlak</div><div class="val" id="vFloor"></div></div>
+        <div class="area a2"><div class="lbl">Muuroppervlak</div><div class="val" id="vWall"></div></div>
+        <div class="area a3"><div class="lbl">Omtrek</div><div class="val" id="vPerm"></div></div>
+      </div>
+      <div id="calcTable"></div>
+    </div>
+  </div>
+</main>
+<footer>Alle gegevens worden lokaal op je apparaat opgeslagen.</footer>
+
+<script>
+const WHOLE = ['stuks','rollen','emmers','kits','stellen'];
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const num = v => (typeof v === 'number' && isFinite(v) && v > 0 ? v : 0);
+const nl = v => v.toLocaleString('nl-NL', { maximumFractionDigits: 2 });
+const fmt = (q, u) => (q <= 0 ? '0' : WHOLE.includes(u) ? String(Math.ceil(q)) : String(Math.round(q * 100) / 100));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+let rooms = load('klusplanner-ruimtes', []);
+let selectedId = load('klusplanner-geselecteerd', null);
+let tasks = load('klusplanner-klussen', []);
+let activeTaskId = load('klusplanner-actieve-klus', null);
+
+const selectedRoom = () => rooms.find(r => r.id === selectedId) || null;
+const roomTasks = () => tasks.filter(t => t.roomId === selectedId);
+const activeTask = () => roomTasks().find(t => t.id === activeTaskId) || roomTasks()[0] || null;
+
+function calc(task) {
+  const L = num(task.length), W = num(task.width), H = num(task.height);
+  return { floor: L * W, wall: H > 0 ? 2 * (L + W) * H : 0, perm: 2 * (L + W) };
+}
+
+function render() {
+  const room = selectedRoom();
+  const rt = roomTasks();
+  document.getElementById('noTasks').style.display = rt.length ? 'none' : 'block';
+  document.getElementById('content').style.display = rt.length ? 'block' : 'none';
+  document.getElementById('pdfBtn').style.display = room && rt.length ? 'inline-flex' : 'none';
+  if (!room || !rt.length) return;
+
+  document.getElementById('banner').textContent = 'Geselecteerde ruimte: ' + room.name;
+
+  const at = activeTask();
+  if (at && at.id !== activeTaskId) { activeTaskId = at.id; save('klusplanner-actieve-klus', activeTaskId); }
+
+  const chips = document.getElementById('taskChips');
+  chips.innerHTML = '';
+  rt.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (t.id === activeTaskId ? ' on' : '');
+    b.textContent = t.name;
+    b.onclick = () => { activeTaskId = t.id; save('klusplanner-actieve-klus', activeTaskId); render(); };
+    chips.appendChild(b);
+  });
+
+  const list = document.getElementById('matList');
+  list.innerHTML = '';
+  (at.materials || []).forEach(m => {
+    const li = document.createElement('li');
+    const cb = document.createElement('button');
+    cb.type = 'button'; cb.className = 'cb' + (m.purchased ? ' on' : ''); cb.textContent = '\u2713';
+    cb.title = m.purchased ? 'Gekocht' : 'Markeer als gekocht';
+    cb.onclick = () => { m.purchased = !m.purchased; save('klusplanner-klussen', tasks); render(); };
+    const nm = document.createElement('span');
+    nm.className = 'mname' + (m.purchased ? ' done' : ''); nm.textContent = m.name;
+    const del = document.createElement('button');
+    del.className = 'del'; del.innerHTML = '&#128465;'; del.title = 'Materiaal verwijderen';
+    del.onclick = () => { if (!confirm('Materiaal "' + m.name + '" verwijderen?')) return; at.materials = at.materials.filter(x => x.id !== m.id); save('klusplanner-klussen', tasks); render(); };
+    li.appendChild(cb); li.appendChild(nm); li.appendChild(del);
+    list.appendChild(li);
+  });
+  document.getElementById('noMats').style.display = (at.materials || []).length ? 'none' : 'block';
+
+  document.getElementById('dLen').value = at.length === '' ? '' : at.length;
+  document.getElementById('dWid').value = at.width === '' ? '' : at.width;
+  document.getElementById('dHei').value = at.height === '' ? '' : at.height;
+
+  const c = calc(at);
+  const hasDims = c.floor > 0 || c.wall > 0 || c.perm > 0;
+  document.getElementById('areas').style.display = hasDims ? 'grid' : 'none';
+  if (hasDims) {
+    document.getElementById('vFloor').textContent = nl(c.floor) + ' m\u00b2';
+    document.getElementById('vWall').textContent = nl(c.wall) + ' m\u00b2';
+    document.getElementById('vPerm').textContent = nl(c.perm) + ' m';
+  }
+
+  const ct = document.getElementById('calcTable');
+  ct.innerHTML = '';
+  if (hasDims && (at.materials || []).length) {
+    const table = document.createElement('table');
+    table.innerHTML = '<thead><tr><th>Materiaal</th><th style="text-align:right">Benodigd</th><th></th></tr></thead>';
+    const tb = document.createElement('tbody');
+    at.materials.forEach(m => {
+      const area = m.useWall ? c.wall : c.floor;
+      const qty = m.perM2 !== null ? m.perM2 * area : m.fixedQty;
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td');
+      if (m.purchased) { td1.style.color = '#94a3b8'; td1.style.textDecoration = 'line-through'; }
+      else { td1.style.fontWeight = '500'; }
+      td1.textContent = m.name;
+      const td2 = document.createElement('td'); td2.className = 'q'; td2.textContent = fmt(qty, m.unit) + ' ' + m.unit;
+      const td3 = document.createElement('td'); td3.className = 'n';
+      td3.textContent = m.perM2 !== null ? nl(m.perM2) + ' per m\u00b2' + (m.useWall ? ' (muur)' : '') : 'vast aantal';
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tb.appendChild(tr);
+    });
+    table.appendChild(tb); ct.appendChild(table);
+  }
+}
+
+['dLen','dWid','dHei'].forEach((id, i) => {
+  const field = ['length','width','height'][i];
+  document.getElementById(id).addEventListener('input', e => {
+    const at = activeTask(); if (!at) return;
+    const v = e.target.value;
+    at[field] = v === '' ? '' : Math.max(0, Number(v));
+    if (!isFinite(at[field])) at[field] = '';
+    save('klusplanner-klussen', tasks); render();
+  });
+});
+
+document.getElementById('pdfBtn').onclick = () => {
+  const room = selectedRoom(); if (!room) return;
+  const date = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+  const sections = roomTasks().map(t => {
+    const c = calc(t);
+    const hasDims = c.floor > 0 || c.wall > 0;
+    const dims = hasDims
+      ? '<p class="dims">Afmetingen: ' + (num(t.length) ? 'l ' + nl(num(t.length)) + ' m' : '')
+        + (num(t.width) ? ' &times; b ' + nl(num(t.width)) + ' m' : '')
+        + (num(t.height) ? ' &times; h ' + nl(num(t.height)) + ' m' : '')
+        + ' &mdash; vloer ' + nl(c.floor) + ' m&sup2;, muren ' + nl(c.wall) + ' m&sup2;</p>'
+      : '';
+    const rows = (t.materials || []).map(m => {
+      const area = m.useWall ? c.wall : c.floor;
+      const qty = m.perM2 !== null ? m.perM2 * area : m.fixedQty;
+      const note = m.perM2 !== null ? nl(m.perM2) + ' per m&sup2;' + (m.useWall ? ' (muur)' : '') : 'vast aantal';
+      return '<tr><td class="' + (m.purchased ? 'done' : '') + '">' + esc(m.name) + '</td>'
+        + '<td class="qty"><strong>' + fmt(qty, m.unit) + '</strong> ' + esc(m.unit) + '</td>'
+        + '<td class="note">' + note + '</td></tr>';
+    }).join('');
+    const table = rows ? '<table><thead><tr><th>Materiaal</th><th>Benodigd</th><th>Basis</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      : '<p class="empty">Geen materialen voor deze klus.</p>';
+    return '<section><h2>' + esc(t.name) + (t.done ? ' <span class="check">&check;</span>' : '') + '</h2>' + dims + table + '</section>';
+  }).join('');
+
+  const html = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Boodschappenlijst - ' + esc(room.name) + '</title>'
+    + '<style>*{box-sizing:border-box}body{font-family:-apple-system,\'Segoe UI\',Roboto,Arial,sans-serif;color:#1e293b;margin:32px}'
+    + 'header{border-bottom:3px solid #0ea5e9;padding-bottom:12px;margin-bottom:24px}h1{font-size:22px;margin:0 0 4px;color:#0c4a6e}'
+    + '.meta{font-size:12px;color:#64748b}section{margin-bottom:28px;page-break-inside:avoid}h2{font-size:15px;color:#047857;margin:0 0 8px}'
+    + '.check{color:#10b981}.dims{font-size:12px;color:#475569;margin:0 0 8px}table{width:100%;border-collapse:collapse;font-size:13px}'
+    + 'th{text-align:left;background:#f1f5f9;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.04em}'
+    + 'th,td{padding:7px 10px;border-bottom:1px solid #e2e8f0}td.qty{text-align:right;white-space:nowrap}td.note{color:#94a3b8;font-size:11px;white-space:nowrap}'
+    + 'td.done{color:#94a3b8;text-decoration:line-through}.empty{font-size:12px;color:#94a3b8}'
+    + 'footer{margin-top:36px;border-top:1px solid #e2e8f0;padding-top:10px;font-size:11px;color:#94a3b8}</style></head><body>'
+    + '<header><h1>Boodschappenlijst &mdash; ' + esc(room.name) + '</h1><p class="meta">De Digitale Klus- en Verbouwingsplanner &middot; ' + date + '</p></header>'
+    + (sections || '<p class="empty">Geen klussen in deze ruimte.</p>')
+    + '<footer>Voorbereid met De Digitale Klus- en Verbouwingsplanner</footer></body></html>';
+
+  const w = window.open('', '_blank');
+  if (!w) { alert('Sta pop-ups toe om de PDF te maken.'); return; }
+  w.document.write(html);
+  w.document.close();
+  w.focus();
+  w.print();
+};
+
+render();
+</script>
+</body>
+</html>
